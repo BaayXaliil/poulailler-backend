@@ -1,0 +1,178 @@
+{
+    "info": {
+        "name": "Poulailler API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Auth - Register",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/users/register",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "register"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"email\": \"admin@poulailler.local\",\n \"password\": \"password123\",\n \"name\": \"Admin\"\n}"
+                }
+            }
+        },
+        {
+            "name": "Auth - Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/auth/login",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "login"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"email\": \"admin@poulailler.local\",\n \"password\": \"password123\"\n}"
+                }
+            }
+        },
+        {
+            "name": "Flocks - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/flocks",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "flocks"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"name\": \"Lot A\",\n \"breed\": \"Pondeuse\",\n \"startDate\": \"2025-01-01\",\n \"initialCount\": 500\n}"
+                }
+            }
+        },
+        {
+            "name": "Flocks - List",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/flocks",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "flocks"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "DailyRecords - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/daily-records",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "daily-records"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"flockId\": \"<REPLACE_FLOCK_ID>\",\n \"date\": \"2025-02-01\",\n \"eggs\": 450,\n \"mortality\": 2,\n \"foodConsumedKg\": 25\n}"
+                }
+            }
+        },
+        {
+            "name": "Expenses - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/expenses",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "expenses"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"type\": \"Aliment\",\n \"amount\": 30000,\n \"relatedFlock\": \"<REPLACE_FLOCK_ID>\"\n}"
+                }
+            }
+        }
+    ]
+}
